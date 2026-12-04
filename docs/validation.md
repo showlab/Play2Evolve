@@ -25,6 +25,10 @@ Validated on 2026-11-20 against source commit
 - Syntax-checked 22 Bash examples in README and operation guides.
 - SHA-256 comparison of 292 tracked files in the original source repository
   found no changes. Its working tree remained clean.
+- The public launcher now has a unified environment bootstrap and a strict
+  `doctor` gate. It reports missing imports, tools, Xvfb startup failures,
+  unresolved Godot libraries, benchmark checkout problems and H3 health before
+  a long run; it performs no model requests or service restarts.
 
 ## Reproducing the tests
 
@@ -47,6 +51,11 @@ and rejection of conflicting stage/profile overrides. The three canonical
 Craft commands and the GameASG commands displayed help using their actual
 underlying entry points. The full-suite count includes both naming and GameASG
 packaging changes; the underlying optimization algorithms were retained.
+
+The strict environment gate is host-dependent: it must be run on the target
+machine because Godot, Xvfb, FFmpeg, the benchmark checkout and H3 are external
+dependencies. A passing local Python test suite alone does not certify those
+services.
 
 Portability changes cover environment configuration, dependency discovery,
 packaging, and command dispatch. Existing module names and optimization logic

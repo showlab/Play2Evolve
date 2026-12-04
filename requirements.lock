@@ -1,0 +1,13 @@
+# Top-level runtime lock for the release smoke environment.
+# Python 3.12; platform-specific transitive wheels are resolved by pip.
+openai==3.57.0
+httpx==0.28.1
+numpy==2.5.5
+Pillow==11.1.0
+opencv-python-headless==5.1.0.95
+imageio==2.37.0
+imageio-ffmpeg==0.6.0
+
+# Development/test tools (install separately with --requirement when needed).
+pytest==8.1.1
+build==1.6.1

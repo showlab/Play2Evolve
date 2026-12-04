@@ -15,6 +15,15 @@ H3_BACKEND = "local"
 H3_URL = "http://127.0.0.1:30010"
 # Effective Craft material job timeout (includes server-side queue time).
 GAMECRAFT_H3_JOB_TIMEOUT_SECONDS = "3600"
+# Optional source checkout containing tools/visual-focal/bin/Xvfb.  The public
+# package never assumes this research-workspace path exists.
+# GAMECRAFT_VISUAL_FOCAL_BIN = "/absolute/path/to/visual-focal/bin"
+# Optional private runtime libraries for a bundled Xvfb/Mesa installation.
+# GAMECRAFT_LIBRARY_PATH = "/absolute/path/to/runtime/lib"
+# GAMECRAFT_MESA_DRIVER_PATH = "/absolute/path/to/mesa/lib/dri"
+# Set to software on a headless host without a usable GPU/OpenGL runtime.
+# PLAY2EVOLVE_RENDERER = "software"
+# PLAY2EVOLVE_RUNTIME_DIR = "/absolute/path/to/private/runtime-dir"
 # GameASG overrides the worker timeout via --h3-timeout; pass --h3-url explicitly.
 LOCAL_URL = "http://127.0.0.1:30020/v1"
 # Use a Python environment with the Play2Evolve package and media dependencies.

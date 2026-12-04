@@ -150,6 +150,10 @@ def preflight(root, config):
     for executable in executables:
         if not shutil.which(executable):
             raise RuntimeError(f'Missing executable: {executable}')
+    from play2evolve.runtime import probe_xdotool
+    xdotool_ok, xdotool_detail = probe_xdotool()
+    if not xdotool_ok:
+        raise RuntimeError('xdotool runtime preflight failed: ' + xdotool_detail)
     if config.get('codex_queue'):
         worker = read(Path(config['codex_queue'])/'worker_state.json')
         if worker['state'] != 'ready' or time.time()-worker['time']>30:

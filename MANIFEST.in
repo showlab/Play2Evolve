@@ -1,8 +1,10 @@
 include README.md
+include requirements.lock
+include scripts/play2evolve
 recursive-include docs *.md *.json
 recursive-include configs *.toml
 recursive-include examples *.md
-recursive-include scripts *.sh *.py
+recursive-include scripts *.sh
 recursive-include tests *.py *.gd *.godot *.tscn *.json
 recursive-include src *.gd *.js *.json *.txt
 prune .venv

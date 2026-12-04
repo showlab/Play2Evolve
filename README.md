@@ -111,8 +111,45 @@ backend. No credentials or model weights are included.
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+python -m pip install --requirement requirements.lock
 python -m pip install -e '.[dev]'
 ```
+
+Every command goes through the same runtime bootstrap.  From a source checkout
+you may use `scripts/play2evolve`, or source `scripts/env.sh` before invoking
+the installed command.  The bootstrap sets the package `PYTHONPATH`, a private
+`XDG_RUNTIME_DIR`, dummy audio, and (only when `PLAY2EVOLVE_RENDERER=software`)
+the Mesa/llvmpipe headless-rendering defaults.  It never installs packages,
+starts a model service, or changes Codex credentials.
+
+Run the environment gate before a long job:
+
+```bash
+play2evolve doctor                 # local dependencies; H3 is optional
+play2evolve doctor --strict        # also requires GameCraft-Bench and H3_URL
+```
+
+The command emits a JSON report and exits nonzero when a required check fails.
+It checks imports, executable discovery, an actual short-lived Xvfb display,
+an `xdotool --version` invocation (including wrapper and dynamic-library loading),
+Godot's unresolved shared libraries, the configured benchmark checkout, and
+the H3 `/health` endpoint.  It does not make model calls.  Fix the reported
+host issue and rerun the gate instead of discovering it after a multi-hour
+optimization run.  If a host has no usable GPU/OpenGL stack, use
+`PLAY2EVOLVE_RENDERER=software play2evolve doctor --strict`.
+
+On Debian/Ubuntu, install `xdotool` through the system package manager so its
+X11 dependencies, including `libXtst.so.6` (`libxtst6`), are installed together.
+For a private extracted runtime, include those dependency directories in
+`GAMECRAFT_LIBRARY_PATH`. Copying only the executable is insufficient. Bootstrap
+also probes xdotool before generation, since its final OS-input replay needs it
+even when the earlier bridge-based game checks pass.
+
+The exact Python versions used for the release smoke environment are recorded
+in [`requirements.lock`](requirements.lock).  Godot, Xvfb, FFmpeg and the
+benchmark remain host dependencies because their packages and redistribution
+terms differ by platform; pin those in the deployment image or provisioning
+script used by your cluster.
 
 For **Craft**, install GameCraft-Bench separately from a checkout you are authorized to use:
 
